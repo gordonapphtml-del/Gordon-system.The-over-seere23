@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Copyright (c) 2026 Jonathon Maes. All Rights Reserved. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathon Maes | Master Craftsmanship & Remodeling Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #121417;
+            --surface-color: #1c2026;
+            --surface-card: #262c36;
+            --accent-steel: #3b82f6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding: 20px; }
+        header {
+            text-align: center; padding: 50px 20px; border-bottom: 2px solid var(--accent-steel);
+            margin-bottom: 40px; background: linear-gradient(180deg, rgba(28, 32, 38, 0.9) 0%, rgba(18, 20, 23, 1) 100%);
+            border-radius: 12px;
+        }
+        header h1 { font-size: 2.6rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+        header h1 span { color: var(--accent-steel); }
+        header p { color: var(--text-muted); font-size: 1.1rem; max-width: 800px; margin: 0 auto; }
+        .nav-bar { display: flex; justify-content: center; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+        .nav-bar a {
+            color: var(--text-main); text-decoration: none; border: 1px solid var(--accent-steel);
+            padding: 8px 16px; border-radius: 6px; font-size: 0.9rem; font-weight: 600;
+        }
+        .nav-bar a:hover { background: rgba(59, 130, 246, 0.2); }
+        .container { max-width: 1200px; margin: 0 auto; }
+        section { margin-bottom: 50px; }
+        section h2 {
+            font-size: 1.6rem; margin-bottom: 25px; border-left: 4px solid var(--accent-steel);
+            padding-left: 12px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; }
+        .project-card {
+            background-color: var(--surface-color); border: 1px solid var(--border-color); border-radius: 10px;
+            overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card-content { padding: 22px; flex-grow: 1; }
+        .card-content h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .card-content ul { list-style-type: none; margin-top: 10px; }
+        .card-content li { padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-muted); font-size: 0.95rem; }
+        .card-content li strong { color: var(--text-main); }
+        .card-footer { padding: 12px 22px; background: rgba(0, 0, 0, 0.2); border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--accent-steel); font-weight: bold; }
+        footer { text-align: center; padding: 40px 20px; margin-top: 60px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.9rem; }
+        footer span { color: var(--text-main); font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Jonathon Maes <span>Master Portfolio</span></h1>
+        <p>Professional Record of Carpentry, Remodeling, Painting, and Property Maintenance in Cheyenne, Wyoming.</p>
+        <nav class="nav-bar">
+            <a href="index.html">Craftsmanship Portfolio</a>
+            <a href="gordon-radar.html">Gordon Drone Command</a>
+            <a href="maes-exchange.html">MAES Command &amp; Exchange</a>
+        </nav>
+    </header>
+    <main class="container">
+        <section>
+            <h2>I. Carpentry &amp; Timber Structures</h2>
+            <div class="grid">
+                <div class="project-card">
+                    <div class="card-content">
+                        <h3>Custom Wooden Gazebo Build</h3>
+                        <p>Complete ground-up outdoor timber structure built for durability against Wyoming wind and weather.</p>
+                        <ul>
+                            <li><strong>Framing:</strong> Heavy exterior-grade post and beam construction.</li>
+                            <li><strong>Roofing:</strong> Precision shingled canopy and rafter assembly.</li>
+                            <li><strong>Finish:</strong> Weather-sealed natural timber treatment.</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">Structural Carpentry &bull; Cheyenne, WY</div>
+                </div>
+                <div class="project-card">
+                    <div class="card-content">
+                        <h3>Custom Woodwork &amp; Built-Ins</h3>
+                        <p>Precision interior carpentry, custom shelving units, and detailed finishing work.</p>
+                        <ul>
+                            <li><strong>Joinery:</strong> Custom fitted wood shelving and storage solutions.</li>
+                            <li><strong>Detail:</strong> Clean cuts, sanded edges, and secure wall anchoring.</li>
+                            <li><strong>Execution:</strong> Built for maximum utility and aesthetic finish.</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">Fine Woodwork</div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>II. Remodeling, Siding &amp; Surface Finishing</h2>
+            <div class="grid">
+                <div class="project-card">
+                    <div class="card-content">
+                        <h3>Structural Framing &amp; Remodeling</h3>
+                        <p>Load-bearing wall construction, structural reinforcement, and residential overhauls.</p>
+                        <ul>
+                            <li><strong>Structure:</strong> Single-family residence and outbuilding framing.</li>
+                            <li><strong>Execution:</strong> Plumb, square, and reinforced framing setups.</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">Remodeling &amp; Renovation</div>
+                </div>
+                <div class="project-card">
+                    <div class="card-content">
+                        <h3>Exterior Siding &amp; Weatherproofing</h3>
+                        <p>Siding installation, window frame reinforcement, protective sheeting, and moisture barriers.</p>
+                        <ul>
+                            <li><strong>Coverage:</strong> Multi-wall exterior siding and trim restoration.</li>
+                            <li><strong>Coatings:</strong> UV-resistant and weather-rated exterior paint systems.</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">Exterior Maintenance &amp; Painting</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Jonathon Maes. All Rights Reserved. Sole Owner and Copyright Holder: <span>Jonathon Maes</span> / Jonathon Maes World Wide Empire (JMWWE).</p>
+    </footer>
+</body>
+</html>
