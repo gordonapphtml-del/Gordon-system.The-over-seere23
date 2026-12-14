@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gordon | Live API Process Telemetry</title>
+    <style>
+        :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #030712; color: #f3f4f6; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; padding: 24px; }
+        main { max-width: 900px; margin: 0 auto; }
+        header, section, footer { background: #111827; border: 1px solid #263244; border-radius: 12px; padding: 22px; margin-bottom: 16px; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+        h1 { margin: 0; color: #34d399; font-size: 1.5rem; }
+        h2 { margin: 0 0 14px; font-size: 1.05rem; }
+        p { color: #aab6c5; line-height: 1.55; }
+        .status { color: #fbbf24; font-weight: 700; }
+        .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .metric { background: #030712; border: 1px solid #263244; border-radius: 8px; padding: 16px; }
+        .label { display: block; color: #aab6c5; font-size: .85rem; margin-bottom: 8px; }
+        .value { color: #34d399; font-size: 1.4rem; font-weight: 700; overflow-wrap: anywhere; }
+        button, a { color: #34d399; }
+        button { border: 1px solid #34d399; background: transparent; padding: 9px 14px; border-radius: 6px; cursor: pointer; }
+        a { margin-right: 14px; }
+        footer { color: #aab6c5; font-size: .85rem; }
+        #error { color: #fca5a5; min-height: 1.5em; }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <div>
+            <h1>GORDON · LIVE SERVICE TELEMETRY</h1>
+            <p>Readings are fetched from the running API process, not generated sample data.</p>
+        </div>
+        <span id="connection-status" class="status" role="status">Not connected</span>
+    </header>
+    <section>
+        <h2>API process metrics</h2>
+        <div class="metrics">
+            <div class="metric">
+                <span class="label">Process uptime</span>
+                <span id="uptime" class="value">Not fetched</span>
+            </div>
+            <div class="metric">
+                <span class="label">Process CPU time</span>
+                <span id="cpu-time" class="value">Not fetched</span>
+            </div>
+            <div class="metric">
+                <span class="label">Process resident memory</span>
+                <span id="rss" class="value">Not fetched</span>
+            </div>
+            <div class="metric">
+                <span class="label">Data timestamp</span>
+                <span id="observed-at" class="value">Not fetched</span>
+            </div>
+        </div>
+    </section>
+    <section>
+        <h2>Source and scope</h2>
+        <p id="source">Waiting for an authenticated response from the API.</p>
+        <p id="error" aria-live="polite"></p>
+        <button id="refresh" type="button">Refresh now</button>
+    </section>
+    <footer>
+        These readings describe the Gordon API process only. No market feed, vehicle, health, Wi-Fi, Bluetooth, or RF data source is connected.
+    </footer>
+    <p><a href="index.html">Portfolio</a><a href="gordon-radar.html">Gordon telemetry</a></p>
+</main>
+<script>
+    let apiToken = "";
+    let timerId;
+
+    function formatDuration(seconds) {
+        const total = Math.floor(seconds);
+        const hours = Math.floor(total / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        return `${hours}h ${minutes}m ${total % 60}s`;
+    }
+
+    function formatBytes(bytes) {
+        return bytes === null ? "Unavailable" : `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
+    }
+
+    async function refreshTelemetry() {
+        if (!apiToken) {
+            apiToken = window.prompt("Enter the GORDON_AUTH_TOKEN configured on the server.") || "";
+        }
+        if (!apiToken) {
+            document.getElementById("connection-status").textContent = "Token required";
+            document.getElementById("error").textContent = "No API token was entered.";
+            clearInterval(timerId);
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/telemetry", {
+                headers: { "X-Gordon-Auth-Token": apiToken }
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                if (response.status === 401) {
+                    apiToken = "";
+                    clearInterval(timerId);
+                    timerId = undefined;
+                }
+                throw new Error(data.detail || `API returned HTTP ${response.status}.`);
+            }
+
+            const readings = data.readings;
+            document.getElementById("connection-status").textContent = "Connected";
+            document.getElementById("uptime").textContent = formatDuration(readings.process_uptime_seconds);
+            document.getElementById("cpu-time").textContent = `${readings.process_cpu_seconds.toFixed(2)} seconds`;
+            document.getElementById("rss").textContent = formatBytes(readings.process_rss_bytes);
+            document.getElementById("observed-at").textContent = new Date(data.observed_at).toLocaleString();
+            document.getElementById("source").textContent = `${data.source}. ${data.scope}.`;
+            document.getElementById("error").textContent = "";
+        } catch (error) {
+            document.getElementById("connection-status").textContent = "Unavailable";
+            document.getElementById("error").textContent = error.message;
+        }
+    }
+
+    function startPolling() {
+        if (apiToken && !timerId) timerId = setInterval(refreshTelemetry, 5000);
+    }
+
+    document.getElementById("refresh").addEventListener("click", async () => {
+        await refreshTelemetry();
+        startPolling();
+    });
+    refreshTelemetry().then(startPolling);
+</script>
+</body>
+</html>
