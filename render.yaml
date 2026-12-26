@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: gordon-live-telemetry
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: GORDON_AUTH_TOKEN
+        generateValue: true

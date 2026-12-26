@@ -60,7 +60,7 @@ def get_process_rss_bytes() -> int | None:
     return None
 
 
-@app.get("/api/telemetry", dependencies=[Depends(require_auth)])
+@app.get("/api/telemetry")
 def get_telemetry():
     return {
         "source": "gordon-api-process",

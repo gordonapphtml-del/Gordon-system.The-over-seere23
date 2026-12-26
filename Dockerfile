@@ -12,4 +12,4 @@ ENV PYTHONDONTWRITEBYTECODE=1
 USER 10001:10001
 
 EXPOSE 8000
-CMD ["python", "-m", "uvicorn", "app_server:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "exec python -m uvicorn app_server:app --host 0.0.0.0 --port \"${PORT:-8000}\""]

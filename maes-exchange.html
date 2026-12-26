@@ -68,7 +68,6 @@
     <p><a href="index.html">Portfolio</a><a href="gordon-radar.html">Gordon telemetry</a></p>
 </main>
 <script>
-    let apiToken = "";
     let timerId;
 
     function formatDuration(seconds) {
@@ -83,27 +82,10 @@
     }
 
     async function refreshTelemetry() {
-        if (!apiToken) {
-            apiToken = window.prompt("Enter the GORDON_AUTH_TOKEN configured on the server.") || "";
-        }
-        if (!apiToken) {
-            document.getElementById("connection-status").textContent = "Token required";
-            document.getElementById("error").textContent = "No API token was entered.";
-            clearInterval(timerId);
-            return;
-        }
-
         try {
-            const response = await fetch("/api/telemetry", {
-                headers: { "X-Gordon-Auth-Token": apiToken }
-            });
+            const response = await fetch("/api/telemetry");
             const data = await response.json();
             if (!response.ok) {
-                if (response.status === 401) {
-                    apiToken = "";
-                    clearInterval(timerId);
-                    timerId = undefined;
-                }
                 throw new Error(data.detail || `API returned HTTP ${response.status}.`);
             }
 
@@ -122,7 +104,7 @@
     }
 
     function startPolling() {
-        if (apiToken && !timerId) timerId = setInterval(refreshTelemetry, 5000);
+        if (!timerId) timerId = setInterval(refreshTelemetry, 5000);
     }
 
     document.getElementById("refresh").addEventListener("click", async () => {
